@@ -1,0 +1,10 @@
+.DS_Store
+bin/
+results/
+__pycache__/
+runs/
+code/*/build/
+code/*/output/
+code/*/results/
+code/policies/auxiliar/
+gurobi.lic

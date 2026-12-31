@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+<entry key="INSTANCE_FOLDER">./instances/Cabrera/</entry>
+<entry key="RESULT_FOLDER">./results/Cabrera/P-PI-MK-50/</entry> 
+
+<entry key="PRINT_IN_CONSOLE">false</entry>
+<entry key="PRINT_POOLS_TO_FILE">false</entry>
+<entry key="PRINT_ALL_ROUTING_PLANS">false</entry>
+<entry key="PRINT_INFO_FOR_MODEL">false</entry>
+
+<entry key="PRECISION">4</entry> 
+<entry key="SEED">1</entry> 
+<entry key="THREADS">4</entry> 
+
+<entry key="OFFLINE_POLICY">P</entry> 
+<entry key="ROUTING_POLICY">PI</entry> 
+<entry key="ACCEPTANCE_POLICY">MK</entry>
+<entry key="POLICY_NAME">P-PI-MK-50</entry>
+<entry key="MULTI_TRIP_ALLOWED">true</entry>
+
+<entry key="POTENTIAL_OBJECTIVE">SUM</entry>
+<entry key="POTENTIAL_NUMBER_SCENARIOS">50</entry>
+
+<entry key="ROLLOUT_NUMBER_EVENTS">100</entry>
+<entry key="ROLLOUT_NUMBER_SCENARIOS">50</entry>
+<entry key="ROLLOUT_TRUST_THRESHOLD">0</entry>
+
+<entry key="DRIVING_SPEED">20</entry> 
+<entry key="WALKING_SPEED">4</entry> 
+<entry key="FIXED_COST">500</entry> 
+<entry key="VARIABLE_COST">1</entry> 
+<entry key="MAX_WD_B2P">2.5</entry> 
+<entry key="SUBTOUR_TIME_LIMIT">120</entry>
+<entry key="ROUTE_WALKING_DISTANCE_LIMIT">5</entry>
+<entry key="ROUTE_DURATION_LIMIT">420</entry>
+<entry key="PARKING_TIME_MIN">5</entry>
+<entry key="NUMBER_WORKERS">4</entry>
+
+<entry key="MSH_MAX_POOL_SIZE">20000</entry> 
+<entry key="MSH_NUM_ITERATIONS">1000</entry>
+<entry key="MSH_SAMPLING_TIME_LIMIT">60</entry>
+<entry key="MSH_ASSEMBLY_TIME_LIMIT">60</entry>
+<entry key="MSH_ASSEMBLY_TIME_REOPT_LIMIT">10</entry>
+<entry key="MSH_RANDOM_FACTOR_HIGH">12</entry>
+<entry key="MSH_RANDOM_FACTOR_HIGH_RN">5</entry>
+<entry key="MSH_RANDOM_FACTOR_LOW">6</entry>
+
+</properties>

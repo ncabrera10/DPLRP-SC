@@ -1,0 +1,88 @@
+package main;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+import director.Solver;
+import parameters.GlobalParameters;
+import parameters.GlobalParametersReader;
+
+public class MainDPLRP_PIB {
+
+	public static void main(String[] args) {
+		
+		// ----------------SELECT THE MAIN PARAMETERS-----------------------
+		
+				// Select the txt file, with the instance specifications: The txt files are located in the experiments folder.
+				
+					String fileName = "AllExperiments.txt"; 
+					
+				// Select the instance you want to run, (i.e., the line of the txt file): 1-4
+				
+					int current_instance = 1; 
+					
+				// Configuration file name:
+					
+					String config_file = "default.xml";
+					
+				// Type of algorithm: 1: CG 2: BPC
+					
+					int type = 1;
+				
+			// ------------------------------------------------------------------	
+				
+			// Main logic:
+				
+				
+				// Create a buffered reader:
+				
+				try {
+					BufferedReader reader = new BufferedReader(new FileReader("./experiments/"+fileName));
+					int count = 0;
+					String line = reader.readLine();
+					count++;
+					while(line != null && count < current_instance) {
+						line = reader.readLine();
+						count++;
+					}
+					
+					args = line.split(";");
+					reader.close();
+					
+				} catch (IOException e1) {
+					System.out.println("The file does not exists");
+					System.exit(0);
+				}
+				
+			// Store the instance name file:
+				
+			String instance_identifier = args[1];
+			int number_workers = Integer.parseInt(args[2]);
+			
+			// Runs the code:
+			
+				try {
+					
+					// Loads the global parameters: some paths, the precision..
+					
+						GlobalParametersReader.initialize("./config/"+config_file);
+						GlobalParameters.NUMBER_WORKERS = number_workers;
+						
+					// Creates a Solver:
+						
+						new Solver(instance_identifier,type);
+						
+					// Closes the code:
+						
+						System.exit(0);
+					
+				}catch(Exception e) {
+					
+					System.out.println("A problem running the code");
+					e.printStackTrace();
+				} 
+		
+		}	
+	
+}
