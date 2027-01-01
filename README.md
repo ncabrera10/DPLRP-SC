@@ -7,7 +7,7 @@ Companion repository of the article *The Dynamic Park-and-Loop Routing Problem*,
 | `data/` | Instance files |
 | `instances_paper.txt` | The 270 instances used in the article. The other files in `data/` are not used |
 | `solutions/<policy>/` | Routes of the 18 scheduling policies on the 270 instances |
-| `solutions/PerfectInformation/` | Optimal routes with perfect information, for the 45 instances with 30 requests and a degree of dynamism of 0.75 or more |
+| `solutions/PerfectInformation/` | Best routes with perfect information, for the 180 instances with 30 or 50 requests. They are optimal for 178 of them (see `paper_results/`) |
 | `departures/<policy>/` | Departure and completion time of each trip of the policies |
 | `paper_results/` | Results behind the tables and figures, as CSV |
 | `code/policies/` | Java code of the scheduling policies |
@@ -70,9 +70,11 @@ python3 check_departures.py P-PS-G      # one policy
 | File in `paper_results/` | One row per |
 | --- | --- |
 | `policies.csv` | Policy and instance |
-| `perfect_information_bound.csv` | Instance: maximum number of on-demand requests that can be served with perfect information |
-| `gaps_to_bound.csv` | Policy and instance: difference to that maximum |
+| `perfect_information_bound.csv` | Instance with 30 or 50 requests: upper bound on the on-demand requests that can be served with perfect information (`bound`), and requests served by the best solution found (`best_solution`). If `is_exact` is `true`, both are equal and optimal |
+| `gaps_to_bound.csv` | Policy and instance: bound minus requests served |
 | `sensitivity.csv` | Setting, policy and instance: other parking times, no walking, and one worker more or fewer, with greedy acceptance |
+
+The bound is not proven optimal for `Instance_1_0.1_0.012_CTI_50_6` and `Instance_2_0.95_0.113_CTD_50_6`: the search stopped after one hour, with a difference of one request between the bound and the best solution. The article reports the gaps for a degree of dynamism of 0.75 or more.
 
 Rates are percentages of the on-demand requests. Times of the workers are minutes added over all workers.
 
@@ -90,13 +92,15 @@ cd code/policies
 
 `--size` is 30, 50 or 100. `--size` and `--policy` can be repeated. The settings of each policy are in `config/Cabrera/`. Do not run two experiments at the same time from the same copy of the folder, because they share temporary files.
 
-**Perfect information bound.** The first command compiles. The second computes the exact bound of one instance, by its line in `experiments/Experiments30.txt`. The third runs the 45 instances of the article (macOS only):
+**Perfect information bound.** The first command compiles. The second computes the exact bound of one instance, by its line in `experiments/Experiments30.txt`. The third runs the 45 instances with 30 requests and a degree of dynamism of 0.75 or more, and the fourth the other 45 with 30 requests. The last one runs instances with 50 requests, by their lines in `experiments/AllExperiments.txt`: here two instances, at most two at the same time. The last three need macOS:
 
 ```
 cd code/perfect_information_bound
 ./build.sh
 ./run.sh Experiments30.txt 10 bpc_30_walking.xml 2
 ./run_bound_walking.sh my-bound 2
+./run_bound_walking.sh my-bound-low 2 low
+./run_bound_larger.sh my-bound-50 2 54 76
 ```
 
 **Instance generator.** `verify` recreates the instances with seeds 1 to 5 and compares them with `data/`:
